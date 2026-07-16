@@ -1,0 +1,49 @@
+{
+  "transactions": [
+    {
+      "hash": "0xe2bcb51a19dcdde8645258eed289029edddb964d990eb5900c61c554df3cc951",
+      "transactionType": "CALL",
+      "contractName": null,
+      "contractAddress": "0x7df891e8712ea4ffd818e4fb0a5793aa45c76a0c",
+      "function": "setHook(address)",
+      "arguments": [
+        "0x771575A57e0a5b87646047622BC66903984000cc"
+      ],
+      "transaction": {
+        "from": "0xbb12b9ed187f7d527b3bd534eff93922dc94dec6",
+        "to": "0x7df891e8712ea4ffd818e4fb0a5793aa45c76a0c",
+        "gas": "0xa5c5",
+        "value": "0x0",
+        "input": "0x3dfd3873000000000000000000000000771575a57e0a5b87646047622bc66903984000cc",
+        "nonce": "0xbc",
+        "chainId": "0x38"
+      },
+      "additionalContracts": [],
+      "isFixedGasLimit": false
+    }
+  ],
+  "receipts": [
+    {
+      "status": "0x1",
+      "cumulativeGasUsed": "0x587d59",
+      "logs": [],
+      "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "type": "0x2",
+      "transactionHash": "0xe2bcb51a19dcdde8645258eed289029edddb964d990eb5900c61c554df3cc951",
+      "transactionIndex": "0x2c",
+      "blockHash": "0xe1d83dbabd0f301211c17e55c938561b7a02815cb20a56dab91fe9eca686887a",
+      "blockNumber": "0x5eeb150",
+      "gasUsed": "0x7159",
+      "effectiveGasPrice": "0x2faf080",
+      "from": "0xbb12b9ed187f7d527b3bd534eff93922dc94dec6",
+      "to": "0x7df891e8712ea4ffd818e4fb0a5793aa45c76a0c",
+      "contractAddress": null
+    }
+  ],
+  "libraries": [],
+  "pending": [],
+  "returns": {},
+  "timestamp": 1779343237076,
+  "chain": 56,
+  "commit": "a8f07f4"
+}
