@@ -11,8 +11,8 @@ import {BaseScript} from "./base/BaseScript.sol";
 
 contract DeployLaunchlyRobinhoodHookScript is BaseScript {
     // Fee recipient address - set this to your desired fee recipient
-    address public constant FEE_RECIPIENT = 0x199023a08A033b7059628e58361Fe72889E62710;
-    address public constant CLAIM_REVENUE = 0x72a3D966e4934229e4821aECa31A500A7d76dCaA;
+    address public constant FEE_RECIPIENT = 0xc8EC74b1C61049C9158C14c16259227e03E5B8EC;
+    address public constant CLAIM_REVENUE = 0xa3535c5644d45F7983c8E649da0A789f461931c3;
 
     function run() external {
         // Calculate hook flags
@@ -39,7 +39,7 @@ contract DeployLaunchlyRobinhoodHookScript is BaseScript {
         LaunchlyRobinhoodHook hook = new LaunchlyRobinhoodHook{salt: salt}(poolManager, FEE_RECIPIENT, CLAIM_REVENUE);
         vm.stopBroadcast();
 
-        require(address(hook) == hookAddress, "DeployLaunchlyRobinhoodHookScript: Hook Address Mismatch");
+        require(address(hook) == hookAddress, "Deploy LaunchlyRobinhoodHook Script: Hook Address Mismatch");
 
         
     }
