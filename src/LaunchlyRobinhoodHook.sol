@@ -27,7 +27,7 @@ contract LaunchlyRobinhoodHook  is BaseHook, Ownable {
 
     /// @notice Immutable fee recipient (set at deploy time, cannot be changed)
     address public immutable FEE_RECIPIENT;
-    address public CLAIM_REVENUE;
+    address public ClaimRevenueAddress;
 
     event FeeCollected(
         address indexed currency,
@@ -48,7 +48,7 @@ contract LaunchlyRobinhoodHook  is BaseHook, Ownable {
         // Uncomment the line below to enforce EOA-only fee recipients
         require(_feeRecipient.code.length == 0, "recipient must be EOA");
         FEE_RECIPIENT = _feeRecipient;
-        CLAIM_REVENUE = _claimRevenue;
+        ClaimRevenueAddress = _claimRevenue;
 
     }
 
@@ -129,7 +129,7 @@ contract LaunchlyRobinhoodHook  is BaseHook, Ownable {
         
         uint256 adminAmount = feeAmount - creatorAmount; // Remaining 0.8%
 
-        poolManager.take(nativeCurrency, CLAIM_REVENUE, creatorAmount);
+        poolManager.take(nativeCurrency, ClaimRevenueAddress, creatorAmount);
         _distribute(Currency.unwrap(token), creatorAmount, block.timestamp);
         poolManager.take(nativeCurrency, FEE_RECIPIENT, adminAmount);
         // poolManager.take(nativeCurrency, config.secondary, secondaryAmount);
@@ -193,7 +193,7 @@ contract LaunchlyRobinhoodHook  is BaseHook, Ownable {
        
         uint256 adminAmount = feeAmount - creatorAmount; // Remaining 0.8%
 
-        poolManager.take(nativeCurrency, CLAIM_REVENUE, creatorAmount);
+        poolManager.take(nativeCurrency, ClaimRevenueAddress, creatorAmount);
         _distribute(Currency.unwrap(token), creatorAmount, block.timestamp);
         poolManager.take(nativeCurrency, FEE_RECIPIENT, adminAmount);
         emit FeeCollected(Currency.unwrap(nativeCurrency), feeAmount, false);
@@ -206,11 +206,11 @@ contract LaunchlyRobinhoodHook  is BaseHook, Ownable {
         uint256 amount,
         uint256 lastDistributionTimestamp
     ) internal {
-        IClaimRevenue(CLAIM_REVENUE).distribute(token, amount, lastDistributionTimestamp);
+        IClaimRevenue(ClaimRevenueAddress).distribute(token, amount, lastDistributionTimestamp);
 
     }
 
     function setClaimRevenue(address _claimRevenue) external onlyOwner {
-        CLAIM_REVENUE = _claimRevenue;
+        ClaimRevenueAddress = _claimRevenue;
     }
 }
