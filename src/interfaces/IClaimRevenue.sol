@@ -15,4 +15,11 @@ interface IClaimRevenue {
         address secondary,
         uint256 secondaryShare
     ) external;
+    function tokenConfigs(address token) external view returns (
+           address creator,
+        address secondary, // set during
+        uint256 secondaryShare,
+        uint256 totalFee,
+        uint256 lastDistributionTimestamp
+    );
 }

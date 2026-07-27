@@ -17,10 +17,7 @@ import {
 } from "@uniswap/v4-core/src/types/BeforeSwapDelta.sol";
 import {IClaimRevenue} from "./interfaces/IClaimRevenue.sol";
 
-
-contract LaunchlyRobinhoodHook  is BaseHook, Ownable {
-
-
+contract LaunchlyRobinhoodHook is BaseHook, Ownable {
     uint256 public constant CREATOR_FEE_BPS = 6000; // 60% of 2% total fee = 1.2%
     uint256 public constant HOOK_FEE_BPS = 200; // 2% fee
     uint256 public constant FEE_DENOMINATOR = 10000;
@@ -35,13 +32,10 @@ contract LaunchlyRobinhoodHook  is BaseHook, Ownable {
         bool isBeforeSwap
     );
 
-  
-
     constructor(
         IPoolManager _poolManager,
         address _feeRecipient,
         address _claimRevenue
-  
     ) BaseHook(_poolManager) Ownable(_feeRecipient) {
         require(_feeRecipient != address(0), "fee recipient 0");
         // AUDIT FIX F-2026-14665: Optional validation to ensure recipient can accept native currency
@@ -49,7 +43,6 @@ contract LaunchlyRobinhoodHook  is BaseHook, Ownable {
         require(_feeRecipient.code.length == 0, "recipient must be EOA");
         FEE_RECIPIENT = _feeRecipient;
         ClaimRevenueAddress = _claimRevenue;
-
     }
 
     // Reject direct deposits to avoid accidental ETH being stuck in the hook.
@@ -59,7 +52,6 @@ contract LaunchlyRobinhoodHook  is BaseHook, Ownable {
     fallback() external payable {
         revert("no fallback");
     }
-
 
     function getHookPermissions()
         public
@@ -116,22 +108,30 @@ contract LaunchlyRobinhoodHook  is BaseHook, Ownable {
         Currency nativeCurrency = params.zeroForOne
             ? key.currency0
             : key.currency1;
-        Currency token = params.zeroForOne
-            ? key.currency1
-            : key.currency0;
+        Currency token = params.zeroForOne ? key.currency1 : key.currency0;
 
         // Take the fee (this will revert if not available).
-        // In _beforeSwap/_afterSwap:
-       uint256 creatorAmount = (feeAmount * CREATOR_FEE_BPS) /
-            FEE_DENOMINATOR; // 60% of total fee = 1.2%
-      
-        
-        
-        uint256 adminAmount = feeAmount - creatorAmount; // Remaining 0.8%
+        address tokenCreator = address(0);
+        if (ClaimRevenueAddress != address(0)) {
+            (tokenCreator, , , , ) = IClaimRevenue(ClaimRevenueAddress)
+                .tokenConfigs(Currency.unwrap(token));
+        }
+        if (ClaimRevenueAddress == address(0) || tokenCreator == address(0)) {
+            poolManager.take(nativeCurrency, FEE_RECIPIENT, feeAmount);
+        } else {
+            uint256 creatorAmount = (feeAmount * CREATOR_FEE_BPS) /
+                FEE_DENOMINATOR; // 60% of total fee = 1.2%
 
-        poolManager.take(nativeCurrency, ClaimRevenueAddress, creatorAmount);
-        _distribute(Currency.unwrap(token), creatorAmount, block.timestamp);
-        poolManager.take(nativeCurrency, FEE_RECIPIENT, adminAmount);
+            uint256 adminAmount = feeAmount - creatorAmount; // Remaining 0.8%
+
+            poolManager.take(
+                nativeCurrency,
+                ClaimRevenueAddress,
+                creatorAmount
+            );
+            _distribute(Currency.unwrap(token), creatorAmount, block.timestamp);
+            poolManager.take(nativeCurrency, FEE_RECIPIENT, adminAmount);
+        }
         // poolManager.take(nativeCurrency, config.secondary, secondaryAmount);
         emit FeeCollected(Currency.unwrap(nativeCurrency), feeAmount, true);
 
@@ -183,19 +183,28 @@ contract LaunchlyRobinhoodHook  is BaseHook, Ownable {
         Currency nativeCurrency = !params.zeroForOne
             ? key.currency0
             : key.currency1;
-        Currency token = params.zeroForOne
-            ? key.currency0
-            : key.currency1;
-        // In _beforeSwap/_afterSwap:
-        
-        uint256 creatorAmount = (feeAmount * CREATOR_FEE_BPS) /
-            FEE_DENOMINATOR; // 60% of total fee = 1.2%
-       
-        uint256 adminAmount = feeAmount - creatorAmount; // Remaining 0.8%
+        Currency token = params.zeroForOne ? key.currency0 : key.currency1;
+        address tokenCreator = address(0);
+        if (ClaimRevenueAddress != address(0)) {
+            (tokenCreator, , , , ) = IClaimRevenue(ClaimRevenueAddress)
+                .tokenConfigs(Currency.unwrap(token));
+        }
+        if (ClaimRevenueAddress == address(0) || tokenCreator == address(0)) {
+            poolManager.take(nativeCurrency, FEE_RECIPIENT, feeAmount);
+        } else {
+            uint256 creatorAmount = (feeAmount * CREATOR_FEE_BPS) /
+                FEE_DENOMINATOR; // 60% of total fee = 1.2%
 
-        poolManager.take(nativeCurrency, ClaimRevenueAddress, creatorAmount);
-        _distribute(Currency.unwrap(token), creatorAmount, block.timestamp);
-        poolManager.take(nativeCurrency, FEE_RECIPIENT, adminAmount);
+            uint256 adminAmount = feeAmount - creatorAmount; // Remaining 0.8%
+
+            poolManager.take(
+                nativeCurrency,
+                ClaimRevenueAddress,
+                creatorAmount
+            );
+            _distribute(Currency.unwrap(token), creatorAmount, block.timestamp);
+            poolManager.take(nativeCurrency, FEE_RECIPIENT, adminAmount);
+        }
         emit FeeCollected(Currency.unwrap(nativeCurrency), feeAmount, false);
 
         return (BaseHook.afterSwap.selector, int128(int256(feeAmount)));
@@ -206,8 +215,11 @@ contract LaunchlyRobinhoodHook  is BaseHook, Ownable {
         uint256 amount,
         uint256 lastDistributionTimestamp
     ) internal {
-        IClaimRevenue(ClaimRevenueAddress).distribute(token, amount, lastDistributionTimestamp);
-
+        IClaimRevenue(ClaimRevenueAddress).distribute(
+            token,
+            amount,
+            lastDistributionTimestamp
+        );
     }
 
     function setClaimRevenue(address _claimRevenue) external onlyOwner {
