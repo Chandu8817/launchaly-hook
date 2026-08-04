@@ -17,7 +17,7 @@ import {
 } from "@uniswap/v4-core/src/types/BeforeSwapDelta.sol";
 import {IClaimRevenue} from "./interfaces/IClaimRevenue.sol";
 
-contract LaunchlyRobinhoodHook is BaseHook, Ownable {
+contract LaunchlyBNBHook is BaseHook, Ownable {
     uint256 public constant CREATOR_FEE_BPS = 6000; // 60% of 2% total fee = 1.2%
     uint256 public constant HOOK_FEE_BPS = 200; // 2% fee
     uint256 public constant FEE_DENOMINATOR = 10000;

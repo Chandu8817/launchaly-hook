@@ -86,7 +86,7 @@
     {
       "hash": "0x32491151b4da8361ec0b322f99a963f9cfbc53289f5deb1a72c9b4a330695e76",
       "transactionType": "CREATE2",
-      "contractName": "LaunchlyRobinhoodHook",
+      "contractName": "LaunchlyBNBHook",
       "contractAddress": "0x3fffaa3614f85ed945706a8c7fde5a9e4a1ac0cc",
       "function": null,
       "arguments": [

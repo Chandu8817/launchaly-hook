@@ -19,7 +19,7 @@
 // import {EasyPosm} from "./utils/libraries/EasyPosm.sol";
 // import {Deployers} from "./utils/Deployers.sol";
 
-// import {LaunchlyRobinhoodHook} from "../src/LaunchlyRobinhoodHook.sol";
+// import {LaunchlyBNBHook} from "../src/LaunchlyBNBHook.sol";
 
 // contract CounterTest is Test, Deployers {
 //     using EasyPosm for IPositionManager;
@@ -32,7 +32,7 @@
 
 //     PoolKey poolKey;
 
-//     LaunchlyRobinhoodHook hook;
+//     LaunchlyBNBHook hook;
 //     PoolId poolId;
 
 //     uint256 tokenId;
@@ -53,8 +53,8 @@
 //             ) ^ (0x4444 << 144) // Namespace the hook to avoid collisions
 //         );
 //         bytes memory constructorArgs = abi.encode(poolManager); // Add all the necessary constructor arguments from the hook
-//         deployCodeTo("LaunchlyRobinhoodHook.sol:LaunchlyRobinhoodHook", constructorArgs, flags);
-//         hook = LaunchlyRobinhoodHook(flags);
+//         deployCodeTo("LaunchlyBNBHook.sol:LaunchlyBNBHook", constructorArgs, flags);
+//         hook = LaunchlyBNBHook(flags);
 
 //         // Create the pool
 //         poolKey = PoolKey(currency0, currency1, 3000, 60, IHooks(hook));
@@ -158,7 +158,7 @@ import {Constants} from "@uniswap/v4-core/test/utils/Constants.sol";
 import {EasyPosm} from "./utils/libraries/EasyPosm.sol";
 import {Deployers} from "./utils/Deployers.sol";
 
-import {LaunchlyRobinhoodHook} from "../src/LaunchlyRobinhoodHook.sol";
+import {LaunchlyBNBHook} from "../src/LaunchlyBNBHook.sol";
 
 contract CounterTest is Test, Deployers {
     using EasyPosm for IPositionManager;
@@ -171,7 +171,7 @@ contract CounterTest is Test, Deployers {
 
     PoolKey poolKey;
 
-    LaunchlyRobinhoodHook hook;
+    LaunchlyBNBHook hook;
     PoolId poolId;
 
     uint256 tokenId;

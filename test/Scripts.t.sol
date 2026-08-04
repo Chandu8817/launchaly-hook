@@ -5,7 +5,7 @@ import {Test} from "forge-std/Test.sol";
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 
 import {Deployers} from "./utils/Deployers.sol";
-import {LaunchlyRobinhoodHook} from "../src/LaunchlyRobinhoodHook.sol";
+import {LaunchlyBNBHook} from "../src/LaunchlyBNBHook.sol";
 
 import {IHooks} from "@uniswap/v4-core/src/interfaces/IHooks.sol";
 import {Hooks} from "@uniswap/v4-core/src/libraries/Hooks.sol";
@@ -51,7 +51,7 @@ contract ScriptsTest is Test, Deployers {
     PoolKey poolKey;
     PoolId poolId;
 
-    LaunchlyRobinhoodHook hook;
+    LaunchlyBNBHook hook;
     address feeRecipient = address(0xBEEF);
 
     address claimRevenue = address(0xDEAD);
@@ -88,12 +88,12 @@ contract ScriptsTest is Test, Deployers {
         (address hookAddress, bytes32 salt) = HookMiner.find(
             address(this),
             flags,
-            type(LaunchlyRobinhoodHook).creationCode,
+            type(LaunchlyBNBHook).creationCode,
             constructorArgs
         );
 
         // Deploy the hook using CREATE2 with the salt
-        hook = new LaunchlyRobinhoodHook{salt: salt}(
+        hook = new LaunchlyBNBHook{salt: salt}(
             poolManager,
             feeRecipient,
             claimRevenue
@@ -240,7 +240,7 @@ contract FeeCollectionTest is Test, Deployers {
     Currency tokenCurrency; // ERC20 token
     PoolKey poolKey;
     PoolId poolId;
-    LaunchlyRobinhoodHook hook;
+    LaunchlyBNBHook hook;
     address feeRecipient = address(0xFEE);
     uint256 tokenId;
 
@@ -269,11 +269,11 @@ contract FeeCollectionTest is Test, Deployers {
         (address hookAddress, bytes32 salt) = HookMiner.find(
             address(this),
             flags,
-            type(LaunchlyRobinhoodHook).creationCode,
+            type(LaunchlyBNBHook).creationCode,
             constructorArgs
         );
 
-        hook = new LaunchlyRobinhoodHook{salt: salt}(
+        hook = new LaunchlyBNBHook{salt: salt}(
             poolManager,
             feeRecipient,
             address(0xDEAD)
@@ -477,7 +477,7 @@ contract FeeCollectionTest is Test, Deployers {
 
         // Test native input (beforeSwap)
         vm.expectEmit(true, false, false, true);
-        emit LaunchlyRobinhoodHook.FeeCollected(
+        emit LaunchlyBNBHook.FeeCollected(
             address(0),
             (swapAmount * 200) / 10000,
             true
